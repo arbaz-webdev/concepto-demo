@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONCEPTO | Fit-out project showcase (concept)</title>
+<meta name="description" content="A concept for showcasing CONCEPTO's fit-out projects and taking detailed enquiries. Website concept by Arbaz Khan.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1b18; --muted:#6b655c; --line:#e4ddd2; --paper:#f7f3ec; --card:#fffdf9;
+    --accent:#b4623a; --accent-ink:#8a4421; --deep:#24312d; --sage:#d9e0d4;
+    --display:"Fraunces",Georgia,serif; --body:"Manrope",system-ui,sans-serif;
+    --gutter:clamp(18px,5vw,64px); --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .concept{margin:0;padding:8px var(--gutter);text-align:center;background:var(--deep);color:#e9efe6;font-size:.8rem;letter-spacing:.02em}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:20px var(--gutter);gap:16px}
+  .logo{font-family:var(--display);font-weight:600;font-size:1.45rem;letter-spacing:.16em}
+  .logo span{color:var(--accent)}
+  nav a{text-decoration:none;font-weight:600;font-size:.92rem;margin-left:22px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:600 .95rem var(--body);cursor:pointer;text-decoration:none;transition:transform .15s, background .15s}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-ink);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,5vw,64px) var(--gutter) clamp(40px,6vw,80px)}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.04;margin:.35em 0 .4em;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--accent-ink)}
+  .lede{font-size:1.1rem;color:var(--muted);max-width:34em;margin:0 0 28px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+  .stats div{border-left:2px solid var(--line);padding-left:14px}
+  .stats b{display:block;font-family:var(--display);font-size:1.5rem;font-weight:600}
+  .stats small{color:var(--muted);font-size:.8rem}
+  .hero-art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 30px 60px -30px rgba(36,49,45,.45)}
+  .hero-art svg{width:100%;height:100%;display:block}
+  .hero-tag{position:absolute;left:16px;bottom:16px;background:rgba(255,253,249,.94);border-radius:12px;padding:10px 14px;font-size:.82rem;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  .hero-tag b{display:block;font-size:.92rem}
+
+  section{padding:clamp(48px,7vw,96px) var(--gutter)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;margin:.2em 0 0}
+  .sec-head p{color:var(--muted);max-width:30em;margin:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:600 .88rem var(--body);cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;transition:transform .2s, box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(0,0,0,.35)}
+  .card .pic{aspect-ratio:4/3;position:relative}
+  .card .pic svg{width:100%;height:100%;display:block}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(29,27,24,.78);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .sample{position:absolute;top:12px;right:12px;background:#fff3c4;color:#6a5300;font-size:.7rem;font-weight:700;padding:4px 9px;border-radius:999px}
+  .card .body{padding:16px 18px 18px}
+  .card h3{margin:0 0 8px;font-size:1.08rem}
+  .meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.84rem}
+  .meta span{display:inline-flex;gap:5px;align-items:center}
+  .empty{color:var(--muted);padding:20px 0}
+
+  .why{background:var(--deep);color:#eef2ea}
+  .why h2{color:#fff}
+  .why .sec-head p{color:#b9c6bd}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .step{border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px}
+  .step .n{font-family:var(--display);font-size:2rem;color:#e7a27f}
+  .step h3{margin:.3em 0 .4em;font-size:1.05rem}
+  .step p{margin:0;color:#c3cec6;font-size:.94rem}
+
+  .enquire{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 50px -36px rgba(0,0,0,.4)}
+  .progress{display:flex;gap:6px;margin-bottom:20px}
+  .progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .25s}
+  .progress i.on{background:var(--accent)}
+  .q{font-weight:700;font-size:1.12rem;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:.88rem;margin:0 0 16px}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;font:600 .93rem var(--body);cursor:pointer;color:var(--ink)}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .opt[aria-pressed="true"]{border-color:var(--accent);background:#fbeee6}
+  label.f{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font:500 .95rem var(--body);background:#fff;color:var(--ink)}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .nav-btns{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+  .err{color:#b3261e;font-size:.85rem;min-height:1.2em;margin-top:10px}
+  .summary{border:1px dashed var(--accent);border-radius:14px;padding:18px;background:#fff8f3}
+  .summary h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+  .summary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.93rem}
+  .summary dt{color:var(--muted)}
+  .summary dd{margin:0;font-weight:600}
+  .note{font-size:.82rem;color:var(--muted);margin-top:14px}
+  ul.ticks{padding:0;margin:18px 0 0;list-style:none}
+  ul.ticks li{padding-left:28px;position:relative;margin:10px 0;color:var(--muted)}
+  ul.ticks li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--sage);box-shadow:inset 0 0 0 4px var(--sage), inset 0 0 0 10px var(--deep)}
+
+  dialog{border:0;border-radius:20px;padding:0;max-width:min(880px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(20,22,20,.55)}
+  .dlg-pic{aspect-ratio:16/7}
+  .dlg-pic svg{width:100%;height:100%;display:block}
+  .dlg-body{padding:24px clamp(20px,3vw,34px) 30px}
+  .dlg-body h3{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 10px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 20px}
+  .facts div{background:var(--paper);border-radius:10px;padding:12px}
+  .facts small{display:block;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+  .facts b{font-size:1rem}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .cols h4{margin:0 0 8px;font-size:.95rem}
+  .cols ul{margin:0;padding-left:18px;color:var(--muted)}
+  .timeline{display:flex;gap:0;margin-top:6px}
+  .timeline span{flex:1;font-size:.76rem;text-align:center;padding-top:10px;border-top:4px solid var(--accent);color:var(--muted)}
+  .timeline span:nth-child(even){border-top-color:#e7a27f}
+  .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.3rem;cursor:pointer}
+  footer{padding:30px var(--gutter);color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .hero,.enquire{grid-template-columns:1fr}
+    nav{display:none}
+    .facts{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){ .row2{grid-template-columns:1fr} .stats{gap:18px} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<p class="concept">Website concept for CONCEPTO, prepared by Arbaz Khan. The projects below are samples, to be replaced with CONCEPTO's real work and photos.</p>
+
+<header class="top">
+  <div class="logo">CONCEPT<span>O</span></div>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#process">How we work</a><a href="#enquire">Start a project</a></nav>
+  <a class="btn primary" href="#enquire">Start a project</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Interior fit-out</div>
+    <h1>Spaces you can <em>see</em> before you call.</h1>
+    <p class="lede">Browse finished office, retail and F&amp;B fit-outs by type and size, see the scope and timeline of each one, then send your brief in two minutes.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#enquire">Tell us about your space</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+    <div class="stats">
+      <div><b>Office</b><small>Workspaces &amp; HQs</small></div>
+      <div><b>Retail</b><small>Stores &amp; showrooms</small></div>
+      <div><b>F&amp;B</b><small>Cafés &amp; restaurants</small></div>
+    </div>
+  </div>
+  <div class="hero-art" id="heroArt">
+    <div class="hero-tag"><b>Sample: Office fit-out</b>Open-plan workspace · 420 m² · 10 weeks</div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="sec-head">
+    <div><div class="eyebrow">Selected work</div><h2>Fit-out projects</h2></div>
+    <p>Filter by sector. Each project shows size, location, timeline and what was included, so clients can find work like theirs.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Filter projects">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="Office" aria-pressed="false">Office</button>
+    <button class="chip" data-f="Retail" aria-pressed="false">Retail</button>
+    <button class="chip" data-f="F&amp;B" aria-pressed="false">F&amp;B</button>
+    <button class="chip" data-f="Clinic" aria-pressed="false">Clinic</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="why" id="process">
+  <div class="sec-head">
+    <div><div class="eyebrow" style="color:#e7a27f">How we work</div><h2>From brief to handover</h2></div>
+    <p>A clear path, so clients know what happens after they send an enquiry.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Brief &amp; site visit</h3><p>We review your enquiry, visit the site and confirm needs, budget and timeline.</p></div>
+    <div class="step"><div class="n">02</div><h3>Design &amp; quotation</h3><p>Layout, materials and a detailed quotation for your approval.</p></div>
+    <div class="step"><div class="n">03</div><h3>Build &amp; fit-out</h3><p>Joinery, MEP, finishes and furniture, managed by one team.</p></div>
+    <div class="step"><div class="n">04</div><h3>Handover</h3><p>Snagging, final walkthrough and keys handed over on schedule.</p></div>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="enquire">
+    <div>
+      <div class="eyebrow">Start a project</div>
+      <h2>Tell us about your space</h2>
+      <p class="lede" style="margin-top:14px">Four quick steps. Your enquiry reaches the team with everything they need to reply with a real next step.</p>
+      <ul class="ticks">
+        <li>Project type, size and location up front</li>
+        <li>Budget range and target opening date</li>
+        <li>Sent straight to the team by email or WhatsApp</li>
+      </ul>
+    </div>
+    <div class="form-card" aria-live="polite">
+      <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <form id="enq" novalidate></form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Concept by Arbaz Khan, full-stack developer · arbazkhan.space</span>
+  <span>Demo only: no enquiry is sent and nothing is stored.</span>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div style="position:relative">
+    <div class="dlg-pic" id="dlgPic"></div>
+    <button class="close" id="dlgClose" aria-label="Close">×</button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<script>
+/* ---------- Illustrated "photos" (SVG scenes, no stock images) ---------- */
+function scene(p, wide){
+  const w=wide?800:400, h=wide?350:300, fl=h*0.62;
+  const win = wide
+    ? `<rect x="${w*.08}" y="${h*.1}" width="${w*.28}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><rect x="${w*.38}" y="${h*.1}" width="${w*.28}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><line x1="${w*.22}" y1="${h*.1}" x2="${w*.22}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/><line x1="${w*.52}" y1="${h*.1}" x2="${w*.52}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/>`
+    : `<rect x="${w*.08}" y="${h*.1}" width="${w*.42}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><line x1="${w*.29}" y1="${h*.1}" x2="${w*.29}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/>`;
+  let items='';
+  const s=wide?1.4:1, base=fl+4;
+  if(p.kind==='Office'){
+    for(let i=0;i<(wide?4:2);i++){const x=w*.12+i*(wide?170:150);
+      items+=`<rect x="${x}" y="${base}" width="${110*s}" height="${10*s}" rx="3" fill="${p.wood}"/><rect x="${x+8}" y="${base+10*s}" width="${5*s}" height="${36*s}" fill="${p.frame}"/><rect x="${x+100*s}" y="${base+10*s}" width="${5*s}" height="${36*s}" fill="${p.frame}"/><rect x="${x+30*s}" y="${base-26*s}" width="${40*s}" height="${26*s}" rx="2" fill="${p.frame}"/><rect x="${x+46*s}" y="${base-2}" width="${8*s}" height="${4}" fill="${p.frame}"/>`;}
+    items+=`<circle cx="${w*.88}" cy="${fl-30*s}" r="${30*s}" fill="${p.plant}"/><rect x="${w*.88-12*s}" y="${fl}" width="${24*s}" height="${34*s}" fill="${p.accent}"/>`;
+  } else if(p.kind==='Retail'){
+    for(let i=0;i<(wide?3:2);i++){const x=w*.1+i*(wide?240:180);
+      items+=`<rect x="${x}" y="${fl-90*s}" width="${120*s}" height="${130*s}" fill="${p.wood}" opacity=".9"/>`;
+      for(let r=0;r<3;r++) items+=`<rect x="${x+8}" y="${fl-80*s+r*40*s}" width="${120*s-16}" height="${4*s}" fill="${p.frame}"/><rect x="${x+16}" y="${fl-104*s+r*40*s+24*s}" width="${18*s}" height="${20*s}" fill="${p.accent}"/><rect x="${x+44*s}" y="${fl-100*s+r*40*s+24*s}" width="${14*s}" height="${16*s}" fill="${p.plant}"/><rect x="${x+70*s}" y="${fl-104*s+r*40*s+24*s}" width="${20*s}" height="${20*s}" fill="#fff" opacity=".7"/>`;}
+    items+=`<rect x="${w*.72}" y="${base}" width="${90*s}" height="${44*s}" rx="4" fill="${p.accent}"/>`;
+  } else if(p.kind==='F&B'){
+    items+=`<rect x="${w*.06}" y="${fl-6}" width="${w*.5}" height="${50*s}" fill="${p.wood}"/><rect x="${w*.06}" y="${fl-10}" width="${w*.5}" height="${8}" fill="${p.frame}"/>`;
+    for(let i=0;i<(wide?6:4);i++){const x=w*.1+i*(wide?62:46);items+=`<circle cx="${x}" cy="${fl+60*s}" r="${9*s}" fill="${p.accent}"/><rect x="${x-2}" y="${fl+60*s}" width="4" height="${30*s}" fill="${p.frame}"/>`;}
+    for(let i=0;i<3;i++){const x=w*.12+i*(wide?140:70);items+=`<line x1="${x}" y1="0" x2="${x}" y2="${h*.28}" stroke="${p.frame}" stroke-width="2"/><path d="M${x-16*s} ${h*.28} h${32*s} l-${6*s} -${14*s} h-${20*s}z" fill="${p.glow}"/>`;}
+    items+=`<circle cx="${w*.8}" cy="${base+28*s}" r="${30*s}" fill="${p.wood}"/><rect x="${w*.8-3}" y="${base+28*s}" width="6" height="${40*s}" fill="${p.frame}"/>`;
+  } else {
+    items+=`<rect x="${w*.1}" y="${base}" width="${150*s}" height="${36*s}" rx="18" fill="${p.accent}"/><rect x="${w*.1}" y="${base-24*s}" width="${150*s}" height="${30*s}" rx="12" fill="${p.accent}" opacity=".8"/>`;
+    items+=`<rect x="${w*.6}" y="${fl-70*s}" width="${110*s}" height="${110*s}" rx="6" fill="#fff" opacity=".85"/><rect x="${w*.6+10}" y="${fl-60*s}" width="${110*s-20}" height="${8}" fill="${p.plant}"/><rect x="${w*.6+10}" y="${fl-44*s}" width="${70*s}" height="${6}" fill="${p.wood}"/>`;
+    items+=`<circle cx="${w*.9}" cy="${fl-24*s}" r="${24*s}" fill="${p.plant}"/><rect x="${w*.9-10*s}" y="${fl}" width="${20*s}" height="${30*s}" fill="${p.wood}"/>`;
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a ${p.kind} interior">
+    <rect width="${w}" height="${fl}" fill="${p.wall}"/>${win}
+    <rect y="${fl}" width="${w}" height="${h-fl}" fill="${p.floor}"/>
+    <rect y="${fl}" width="${w}" height="3" fill="${p.frame}" opacity=".35"/>
+    ${items}
+    <rect width="${w}" height="${h}" fill="url(#none)" />
+  </svg>`;
+}
+const palettes={
+  Office:{wall:'#e9e4da',floor:'#c9b79c',glass:'#bcd3d6',frame:'#2f3a37',wood:'#a8774f',accent:'#b4623a',plant:'#5f7f5b',glow:'#f2d49b'},
+  Retail:{wall:'#f2ebe1',floor:'#d8cbb8',glass:'#d6e2e3',frame:'#1d1b18',wood:'#c69a6d',accent:'#24312d',plant:'#b4623a',glow:'#f2d49b'},
+  'F&B':{wall:'#3a463f',floor:'#8a6446',glass:'#6f8a86',frame:'#1d1b18',wood:'#b07b4f',accent:'#d8a24a',plant:'#7e9c74',glow:'#f6d58f'},
+  Clinic:{wall:'#eef1ee',floor:'#d6dcd3',glass:'#cfe3e8',frame:'#43504c',wood:'#c9a27c',accent:'#7fa2a8',plant:'#6f9068',glow:'#f2d49b'}
+};
+Object.keys(palettes).forEach(k=>palettes[k].kind=k);
+const projects=[
+  {t:'Open-plan workspace',kind:'Office',size:420,loc:'City centre',weeks:10,scope:['Partitions and glass meeting rooms','Raised flooring and lighting','Custom joinery and reception desk','Furniture supply and installation'],res:['Seats 48 staff in one open floor','Two meeting rooms and a phone booth','Handed over in week 10']},
+  {t:'Boutique retail store',kind:'Retail',size:160,loc:'Shopping mall',weeks:7,scope:['Shopfront and signage','Display shelving and cash counter','Feature lighting','Mall authority approvals'],res:['Opened on the mall\'s launch date','Flexible shelving for seasonal changes']},
+  {t:'Café & coffee bar',kind:'F&B',size:210,loc:'Waterfront',weeks:9,scope:['Bar counter and back-of-house','Kitchen extraction and MEP','Pendant lighting and acoustic ceiling','Indoor and terrace seating'],res:['54 covers inside, 20 on the terrace','Passed civil defence inspection first time']},
+  {t:'Executive office suite',kind:'Office',size:260,loc:'Business district',weeks:8,scope:['Private offices and boardroom','Timber wall panelling','Audio-visual setup','Pantry and storage'],res:['Boardroom for 14 with video calls','Finished during live operations next door']},
+  {t:'Dental clinic',kind:'Clinic',size:180,loc:'Residential area',weeks:11,scope:['Treatment rooms and sterilisation area','Medical gas and plumbing','Easy-clean wall and floor finishes','Reception and waiting area'],res:['Four treatment rooms','Health authority approval secured']},
+  {t:'Restaurant dining hall',kind:'F&B',size:340,loc:'Mall food district',weeks:12,scope:['Full kitchen fit-out','Feature ceiling and lighting','Banquette seating and private room','Fire safety systems'],res:['120 covers including a private dining room','Opened in time for the season']}
+];
+
+const grid=document.getElementById('grid');
+function render(f){
+  const list=projects.filter(p=>f==='all'||p.kind===f);
+  grid.innerHTML=list.length?list.map((p)=>`
+    <button class="card" data-i="${projects.indexOf(p)}" aria-label="Open project: ${p.t}">
+      <div class="pic">${scene(palettes[p.kind])}<span class="badge">${p.kind}</span><span class="sample">Sample</span></div>
+      <div class="body"><h3>${p.t}</h3>
+        <div class="meta"><span>▢ ${p.size} m²</span><span>⌖ ${p.loc}</span><span>◷ ${p.weeks} weeks</span></div>
+      </div>
+    </button>`).join(''):'<p class="empty">No projects in this category yet.</p>';
+}
+render('all');
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed','true'); render(c.dataset.f);
+}));
+document.getElementById('heroArt').insertAdjacentHTML('afterbegin',scene({...palettes.Office,kind:'Office'},true));
+
+const dlg=document.getElementById('dlg');
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.card'); if(!c) return;
+  const p=projects[+c.dataset.i];
+  document.getElementById('dlgPic').innerHTML=scene(palettes[p.kind],true);
+  const phases=['Design','Approvals','Build','Finishes','Handover'];
+  document.getElementById('dlgBody').innerHTML=`
+    <div class="eyebrow">${p.kind} fit-out · Sample project</div>
+    <h3 id="dlgTitle">${p.t}</h3>
+    <div class="facts">
+      <div><small>Size</small><b>${p.size} m²</b></div>
+      <div><small>Location</small><b>${p.loc}</b></div>
+      <div><small>Timeline</small><b>${p.weeks} weeks</b></div>
+      <div><small>Sector</small><b>${p.kind}</b></div>
+    </div>
+    <div class="cols">
+      <div><h4>Scope of work</h4><ul>${p.scope.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+      <div><h4>Outcome</h4><ul>${p.res.map(s=>`<li>${s}</li>`).join('')}</ul>
+        <h4 style="margin-top:16px">Timeline</h4><div class="timeline">${phases.map(x=>`<span>${x}</span>`).join('')}</div></div>
+    </div>
+    <div class="nav-btns" style="justify-content:flex-start">
+      <a class="btn primary" href="#enquire" data-kind="${p.kind}" id="likeThis">I want a project like this</a>
+    </div>`;
+  dlg.showModal();
+});
+document.getElementById('dlgClose').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+document.getElementById('dlgBody').addEventListener('click',e=>{
+  if(e.target.id==='likeThis'){ state.type=e.target.dataset.kind==='F&B'?'F&B / Restaurant':e.target.dataset.kind; dlg.close(); step=0; draw(); }
+});
+
+/* ---------- Enquiry form ---------- */
+const state={type:'',size:'',budget:'',when:'',name:'',company:'',phone:'',email:'',notes:''};
+let step=0;
+const form=document.getElementById('enq');
+const bars=[...document.querySelectorAll('.progress i')];
+const opt=(k,v,sub='')=>`<button type="button" class="opt" data-k="${k}" data-v="${v}" aria-pressed="${state[k]===v}">${v}${sub?`<small>${sub}</small>`:''}</button>`;
+const steps=[
+  ()=>`<p class="q">What kind of space is it?</p><p class="hint">Pick the closest match.</p>
+    <div class="opts">${opt('type','Office')}${opt('type','Retail')}${opt('type','F&B / Restaurant')}${opt('type','Clinic')}${opt('type','Residential')}${opt('type','Other')}</div>`,
+  ()=>`<p class="q">How big is it?</p><p class="hint">An estimate is fine.</p>
+    <div class="opts">${opt('size','Under 100 m²')}${opt('size','100–300 m²')}${opt('size','300–800 m²')}${opt('size','800 m² +')}</div>`,
+  ()=>`<p class="q">Budget and timing</p><p class="hint">This helps the team suggest the right approach.</p>
+    <label class="f">Budget range</label>
+    <div class="opts">${opt('budget','Under BHD 10k')}${opt('budget','BHD 10k–30k')}${opt('budget','BHD 30k–80k')}${opt('budget','BHD 80k +')}${opt('budget','Not sure yet')}</div>
+    <label class="f">When do you need it ready?</label>
+    <div class="opts">${opt('when','Within 2 months')}${opt('when','2–4 months')}${opt('when','4+ months')}${opt('when','Flexible')}</div>`,
+  ()=>`<p class="q">Where should we reply?</p><p class="hint">The team contacts you within one working day.</p>
+    <div class="row2"><div><label class="f" for="name">Name</label><input id="name" type="text" autocomplete="name" value="${state.name}"></div>
+    <div><label class="f" for="company">Company</label><input id="company" type="text" autocomplete="organization" value="${state.company}"></div></div>
+    <div class="row2"><div><label class="f" for="phone">Phone / WhatsApp</label><input id="phone" type="tel" autocomplete="tel" value="${state.phone}"></div>
+    <div><label class="f" for="email">Email</label><input id="email" type="email" autocomplete="email" value="${state.email}"></div></div>
+    <label class="f" for="notes">Anything else? (optional)</label><textarea id="notes" rows="3" placeholder="Site location, floor, current condition…">${state.notes}</textarea>`
+];
+function draw(){
+  bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(step,3)));
+  if(step===4){
+    form.innerHTML=`<p class="q">Thanks, ${state.name.split(' ')[0]}! Enquiry ready.</p>
+      <p class="hint">In the live site, this goes straight to CONCEPTO's inbox and WhatsApp. Here's what the team would receive:</p>
+      <div class="summary"><h4>New fit-out enquiry</h4><dl>
+        <dt>Space</dt><dd>${state.type}</dd><dt>Size</dt><dd>${state.size}</dd>
+        <dt>Budget</dt><dd>${state.budget}</dd><dt>Ready by</dt><dd>${state.when}</dd>
+        <dt>Contact</dt><dd>${state.name}${state.company?', '+state.company:''}</dd>
+        <dt>Phone</dt><dd>${state.phone||'n/a'}</dd><dt>Email</dt><dd>${state.email||'n/a'}</dd>
+        ${state.notes?`<dt>Notes</dt><dd>${state.notes.replace(/</g,'&lt;')}</dd>`:''}
+      </dl></div>
+      <p class="note">Demo only: nothing was sent or saved.</p>
+      <div class="nav-btns"><button type="button" class="btn ghost" id="restart">Start again</button></div>`;
+    document.getElementById('restart').onclick=()=>{Object.keys(state).forEach(k=>state[k]='');step=0;draw();};
+    return;
+  }
+  form.innerHTML=steps[step]()+`<div class="err" id="err" role="alert"></div>
+    <div class="nav-btns">${step>0?'<button type="button" class="btn ghost" id="back">Back</button>':'<span></span>'}
+    <button type="submit" class="btn primary">${step===3?'Send enquiry':'Next'}</button></div>`;
+  const back=document.getElementById('back'); if(back) back.onclick=()=>{save();step--;draw();};
+}
+function save(){ ['name','company','phone','email','notes'].forEach(k=>{const el=document.getElementById(k); if(el) state[k]=el.value.trim();}); }
+form.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  state[b.dataset.k]=b.dataset.v;
+  form.querySelectorAll(`.opt[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('err').textContent='';
+  if(step<2){ setTimeout(()=>{step++;draw();},180); }
+});
+form.addEventListener('submit',e=>{
+  e.preventDefault(); save();
+  const need=[['type'],['size'],['budget','when'],['name']][step];
+  const missing=need.filter(k=>!state[k]);
+  let msg=missing.length?(step===3?'Please add your name.':'Please choose an option to continue.'):'';
+  if(!msg && step===3 && !state.phone && !state.email) msg='Please add a phone number or email so the team can reply.';
+  if(!msg && step===3 && state.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(state.email)) msg='That email doesn\'t look right.';
+  if(msg){ document.getElementById('err').textContent=msg; return; }
+  step++; draw();
+});
+draw();
+</script>
+</body>
+</html>
