@@ -6,6 +6,15 @@
 <title>CONCEPTO | Fit-out project showcase (concept)</title>
 <meta name="description" content="A concept for showcasing CONCEPTO's fit-out projects and taking detailed enquiries. Website concept by Arbaz Khan.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CONCEPTO: fit-out project showcase (concept)">
+<meta property="og:description" content="Browse fit-out projects by type and size, compare before and after, and send a detailed enquiry. Website concept by Arbaz Khan.">
+<meta property="og:image" content="https://arbaz-webdev.github.io/concepto-demo/og.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="423">
+<meta property="og:url" content="https://arbaz-webdev.github.io/concepto-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2324312d'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23e7a27f'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -120,6 +129,27 @@
   .timeline{display:flex;gap:0;margin-top:6px}
   .timeline span{flex:1;font-size:.76rem;text-align:center;padding-top:10px;border-top:4px solid var(--accent);color:var(--muted)}
   .timeline span:nth-child(even){border-top-color:#e7a27f}
+  .ba{position:relative;width:100%;height:100%;overflow:hidden;background:#ddd}
+  .ba-layer{position:absolute;inset:0}
+  .ba-layer svg{width:100%;height:100%;display:block}
+  .ba-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .ba-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem;color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .ba-tag{position:absolute;bottom:12px;background:rgba(29,27,24,.75);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;pointer-events:none}
+  .ba-tag.l{left:12px} .ba-tag.r{right:12px}
+  .ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  .ba:focus-within .ba-handle span{outline:3px solid var(--accent)}
+  .drag-hint{margin:-4px 0 0;color:var(--muted);font-size:.86rem}
+  .wa-box{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid #d7e3dc;background:#ece5dd}
+  .wa-top{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;padding:10px 14px;font-weight:700;font-size:.92rem}
+  .wa-top i{width:30px;height:30px;border-radius:50%;background:#d7efe8;color:#075e54;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+  .wa-msg{margin:14px;margin-left:auto;max-width:88%;background:#dcf8c6;border-radius:10px 0 10px 10px;padding:10px 12px;font-size:.88rem;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .wa-msg small{display:block;text-align:right;color:#667;font-size:.7rem;margin-top:4px}
+  .btn.wa{background:#1f9d55;color:#fff}
+  .btn.wa:hover{background:#178246}
+  .fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;border:0;background:#1f9d55;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px -8px rgba(0,0,0,.45);z-index:20}
+  .fab:hover{background:#178246}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:30;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
   .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.3rem;cursor:pointer}
   footer{padding:30px var(--gutter);color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -166,7 +196,7 @@
 <section id="projects">
   <div class="sec-head">
     <div><div class="eyebrow">Selected work</div><h2>Fit-out projects</h2></div>
-    <p>Filter by sector. Each project shows size, location, timeline and what was included, so clients can find work like theirs.</p>
+    <p>Filter by sector. Open a project to compare before and after, and see its size, timeline and scope, so clients can find work like theirs.</p>
   </div>
   <div class="chips" role="group" aria-label="Filter projects">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -226,11 +256,36 @@
 
 <script>
 /* ---------- Illustrated "photos" (SVG scenes, no stock images) ---------- */
-function scene(p, wide){
-  const w=wide?800:400, h=wide?350:300, fl=h*0.62;
-  const win = wide
-    ? `<rect x="${w*.08}" y="${h*.1}" width="${w*.28}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><rect x="${w*.38}" y="${h*.1}" width="${w*.28}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><line x1="${w*.22}" y1="${h*.1}" x2="${w*.22}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/><line x1="${w*.52}" y1="${h*.1}" x2="${w*.52}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/>`
-    : `<rect x="${w*.08}" y="${h*.1}" width="${w*.42}" height="${h*.4}" fill="${p.glass}" opacity=".85"/><line x1="${w*.29}" y1="${h*.1}" x2="${w*.29}" y2="${h*.5}" stroke="${p.frame}" stroke-width="3"/>`;
+let sceneId=0;
+function scene(p, wide, mode){
+  const id='sc'+(sceneId++), before=mode==='before';
+  const w=wide?800:400, h=wide?350:300, fl=h*0.62, ceil=h*0.07;
+  const fr=before?'#6d6a64':p.frame;
+  const wins=wide?[[.08,.36],[.38,.66]]:[[.08,.5]];
+  let win='', beams='';
+  wins.forEach(([a,b])=>{const x=w*a, ww=w*(b-a), y=h*.13, wh=h*.38;
+    win+=`<rect x="${x}" y="${y}" width="${ww}" height="${wh}" fill="url(#${id}g)"/><rect x="${x}" y="${y}" width="${ww}" height="${wh}" fill="none" stroke="${fr}" stroke-width="3"/><line x1="${x+ww/2}" y1="${y}" x2="${x+ww/2}" y2="${y+wh}" stroke="${fr}" stroke-width="2.5"/>`
+      +(before?`<path d="M${x+10} ${y+10} L${x+ww/2-10} ${y+wh-10} M${x+ww/2-10} ${y+10} L${x+10} ${y+wh-10}" stroke="#efe6c4" stroke-width="4" opacity=".85"/>`:'');
+    beams+=`<polygon points="${x},${y+wh} ${x+ww},${y+wh} ${x+ww*1.3+40},${h} ${x+ww*.25+20},${h}" fill="#fff" opacity="${before?.06:.11}"/>`;});
+  let floorLines='';
+  const N=wide?16:10;
+  for(let i=0;i<=N;i++){const xb=i*w/N, xt=w/2+(xb-w/2)*.55; floorLines+=`<line x1="${xt}" y1="${fl}" x2="${xb}" y2="${h}" stroke="#000" stroke-opacity="${before?.10:.07}" stroke-width="1.2"/>`;}
+  for(let j=1;j<5;j++){const y=fl+(h-fl)*(j*j)/25; floorLines+=`<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#000" stroke-opacity=".04"/>`;}
+  const L=wide?5:3; let lights='';
+  for(let i=0;i<L;i++){const x=w*(i+.5)/L;
+    lights+= before
+      ? `<line x1="${x}" y1="${ceil+14}" x2="${x}" y2="${ceil+34}" stroke="#4a4844" stroke-width="1.5"/><circle cx="${x}" cy="${ceil+38}" r="5" fill="#fff6c9"/><circle cx="${x}" cy="${ceil+38}" r="16" fill="#fff6c9" opacity=".25"/>`
+      : `<rect x="${x-16}" y="${ceil-1}" width="32" height="3" rx="1.5" fill="#fffbe9"/><ellipse cx="${x}" cy="${ceil+12}" rx="48" ry="24" fill="url(#${id}l)"/>`;}
+  const defs=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f7f8"/><stop offset="1" stop-color="${before?'#b9c3c4':p.glass}"/></linearGradient><radialGradient id="${id}l"><stop offset="0" stop-color="#fff6d8" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`;
+  const shell=(wall,floor)=>`${defs}<rect width="${w}" height="${fl}" fill="${wall}"/><rect width="${w}" height="${ceil}" fill="#000" opacity=".06"/><rect width="${w}" height="${fl}" fill="url(#${id}w)"/>${win}<rect y="${fl}" width="${w}" height="${h-fl}" fill="${floor}"/>${floorLines}${beams}<rect y="${fl-5}" width="${w}" height="5" fill="#000" opacity=".12"/>`;
+  if(before){
+    const ducts=`<rect x="0" y="${ceil+4}" width="${w}" height="10" fill="#8f8c86"/><rect x="${w*.55}" y="${ceil+14}" width="${w*.3}" height="7" fill="#7c7a75"/>`;
+    const lx=t=>w*.72+w*.06*t, rx=t=>w*.80+w*.04*t, ly=t=>h*.92-(h*.92-(fl-60))*t;
+    const ladder=`<g stroke="#c9862f" stroke-width="4" stroke-linecap="round"><line x1="${lx(0)}" y1="${ly(0)}" x2="${lx(1)}" y2="${ly(1)}"/><line x1="${rx(0)}" y1="${ly(0)}" x2="${rx(1)}" y2="${ly(1)}"/>${[.2,.4,.6,.8].map(t=>`<line x1="${lx(t)}" y1="${ly(t)}" x2="${rx(t)}" y2="${ly(t)}"/>`).join('')}</g>`;
+    const bags=`<rect x="${w*.15}" y="${h*.85}" width="${w*.09}" height="${h*.08}" rx="4" fill="#ddd5c3"/><rect x="${w*.21}" y="${h*.81}" width="${w*.09}" height="${h*.08}" rx="4" fill="#cfc6b2"/>`;
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the empty shell before fit-out">${shell('#bbb7b0','#9d988f')}${ducts}${lights}${ladder}${bags}</svg>`;
+  }
+  const art=p.kind==='Office'?`<rect x="${w*(wide?.72:.6)}" y="${h*.17}" width="${w*(wide?.11:.17)}" height="${h*.2}" fill="${p.accent}" opacity=".85"/><circle cx="${w*(wide?.775:.685)}" cy="${h*.25}" r="${h*.045}" fill="${p.glow}"/><rect x="${w*(wide?.72:.6)}" y="${h*.17}" width="${w*(wide?.11:.17)}" height="${h*.2}" fill="none" stroke="${p.frame}" stroke-width="3"/>`:'';
   let items='';
   const s=wide?1.4:1, base=fl+4;
   if(p.kind==='Office'){
@@ -253,11 +308,9 @@ function scene(p, wide){
     items+=`<circle cx="${w*.9}" cy="${fl-24*s}" r="${24*s}" fill="${p.plant}"/><rect x="${w*.9-10*s}" y="${fl}" width="${20*s}" height="${30*s}" fill="${p.wood}"/>`;
   }
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a ${p.kind} interior">
-    <rect width="${w}" height="${fl}" fill="${p.wall}"/>${win}
-    <rect y="${fl}" width="${w}" height="${h-fl}" fill="${p.floor}"/>
-    <rect y="${fl}" width="${w}" height="3" fill="${p.frame}" opacity=".35"/>
+    ${shell(p.wall,p.floor)}${art}${lights}
+    <ellipse cx="${w/2}" cy="${fl+(h-fl)*.5}" rx="${w*.46}" ry="${(h-fl)*.28}" fill="#000" opacity=".06"/>
     ${items}
-    <rect width="${w}" height="${h}" fill="url(#none)" />
   </svg>`;
 }
 const palettes={
@@ -298,11 +351,21 @@ const dlg=document.getElementById('dlg');
 grid.addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(!c) return;
   const p=projects[+c.dataset.i];
-  document.getElementById('dlgPic').innerHTML=scene(palettes[p.kind],true);
+  const pic=document.getElementById('dlgPic');
+  pic.innerHTML=`<div class="ba">
+      <div class="ba-layer">${scene(palettes[p.kind],true)}</div>
+      <div class="ba-layer ba-before" style="clip-path:inset(0 45% 0 0)">${scene(palettes[p.kind],true,'before')}</div>
+      <div class="ba-handle" style="left:55%"><span aria-hidden="true">‹ ›</span></div>
+      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+      <input class="ba-range" type="range" min="0" max="100" value="55" aria-label="Drag to compare the space before and after the fit-out">
+    </div>`;
+  const rng=pic.querySelector('.ba-range'), bef=pic.querySelector('.ba-before'), hdl=pic.querySelector('.ba-handle');
+  rng.addEventListener('input',()=>{bef.style.clipPath=`inset(0 ${100-rng.value}% 0 0)`; hdl.style.left=rng.value+'%';});
   const phases=['Design','Approvals','Build','Finishes','Handover'];
   document.getElementById('dlgBody').innerHTML=`
     <div class="eyebrow">${p.kind} fit-out · Sample project</div>
     <h3 id="dlgTitle">${p.t}</h3>
+    <p class="drag-hint">Drag the slider on the picture to compare the empty shell with the finished space.</p>
     <div class="facts">
       <div><small>Size</small><b>${p.size} m²</b></div>
       <div><small>Location</small><b>${p.loc}</b></div>
@@ -324,6 +387,11 @@ dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 document.getElementById('dlgBody').addEventListener('click',e=>{
   if(e.target.id==='likeThis'){ state.type=e.target.dataset.kind==='F&B'?'F&B / Restaurant':e.target.dataset.kind; dlg.close(); step=0; draw(); }
 });
+
+/* ---------- WhatsApp touches (demo only) ---------- */
+const waIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c.2 2.9 2.6 5.5 5.6 6l1-1.4-1.8-1-1 .8c-1-.5-1.8-1.3-2.2-2.3l.8-.9-.9-1.9z" fill="currentColor"/></svg>';
+document.body.insertAdjacentHTML('beforeend',`<button class="fab" id="fab" aria-label="Chat with CONCEPTO on WhatsApp">${waIcon.replace(/18/g,'28')}</button><div class="toast" id="toast" role="status"></div>`);
+document.getElementById('fab').onclick=()=>{const t=document.getElementById('toast');t.textContent='On the live site, this opens a WhatsApp chat with the CONCEPTO team.';t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200);};
 
 /* ---------- Enquiry form ---------- */
 const state={type:'',size:'',budget:'',when:'',name:'',company:'',phone:'',email:'',notes:''};
@@ -360,9 +428,17 @@ function draw(){
         <dt>Phone</dt><dd>${state.phone||'n/a'}</dd><dt>Email</dt><dd>${state.email||'n/a'}</dd>
         ${state.notes?`<dt>Notes</dt><dd>${state.notes.replace(/</g,'&lt;')}</dd>`:''}
       </dl></div>
+      <div id="waOut"></div>
       <p class="note">Demo only: nothing was sent or saved.</p>
-      <div class="nav-btns"><button type="button" class="btn ghost" id="restart">Start again</button></div>`;
+      <div class="nav-btns"><button type="button" class="btn ghost" id="restart">Start again</button><button type="button" class="btn wa" id="waBtn">${waIcon} Send on WhatsApp instead</button></div>`;
     document.getElementById('restart').onclick=()=>{Object.keys(state).forEach(k=>state[k]='');step=0;draw();};
+    document.getElementById('waBtn').onclick=()=>{
+      const esc=s=>String(s).replace(/</g,'&lt;');
+      const msg=`Hello CONCEPTO, I'd like to discuss a fit-out.\n• Space: ${state.type}\n• Size: ${state.size}\n• Budget: ${state.budget}\n• Ready by: ${state.when}\n\n${state.name}${state.company?', '+state.company:''}`;
+      document.getElementById('waOut').innerHTML=`<div class="wa-box"><div class="wa-top"><i>C</i>CONCEPTO</div><div class="wa-msg">${esc(msg)}<small>Ready to send ✓</small></div></div>
+        <p class="note">On the live site, this button opens WhatsApp with the message already written, so the client just presses send.</p>`;
+      document.getElementById('waBtn').remove();
+    };
     return;
   }
   form.innerHTML=steps[step]()+`<div class="err" id="err" role="alert"></div>
